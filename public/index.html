@@ -1,0 +1,1458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design & Build – Transform Your Commercial Space</title>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1a1a1a;
+            --accent: #d4a574;
+            --bg: #fafaf8;
+            --text: #2c2c2c;
+            --text-light: #666;
+            --border: #e5e5e0;
+            --success: #2d7a4f;
+            --error: #c94444;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Typography */
+        h1, h2, h3 {
+            font-family: 'Crimson Pro', serif;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(250, 250, 248, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            letter-spacing: -0.02em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .btn {
+            padding: 0.75rem 1.75rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 0;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 80%;
+            height: 150%;
+            background: linear-gradient(135deg, var(--accent) 0%, rgba(212, 165, 116, 0.1) 100%);
+            opacity: 0.1;
+            transform: rotate(-15deg);
+            z-index: 0;
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-text h1 {
+            font-size: 4.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .hero-text p {
+            font-size: 1.25rem;
+            color: var(--text-light);
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            animation: fadeInUp 0.8s ease 0.4s both;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            animation: fadeInUp 0.8s ease 0.6s both;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 2rem;
+            border-left: 4px solid var(--accent);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .stat-number {
+            font-family: 'Crimson Pro', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        /* Process Section */
+        .section {
+            padding: 6rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .section-header p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .process-card {
+            background: white;
+            padding: 2.5rem;
+            border-top: 3px solid var(--accent);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .process-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .process-number {
+            position: absolute;
+            top: -1.5rem;
+            left: 2rem;
+            width: 3rem;
+            height: 3rem;
+            background: var(--accent);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Crimson Pro', serif;
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+
+        .process-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            margin-top: 1rem;
+        }
+
+        .process-card p {
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        /* Wizard Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .wizard-modal {
+            background: white;
+            width: 90%;
+            max-width: 700px;
+            max-height: 90vh;
+            overflow-y: auto;
+            border-radius: 0;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            position: relative;
+            animation: slideUp 0.4s ease;
+        }
+
+        .wizard-header {
+            padding: 2.5rem;
+            border-bottom: 1px solid var(--border);
+            position: relative;
+        }
+
+        .wizard-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--text-light);
+            transition: color 0.3s ease;
+        }
+
+        .wizard-close:hover {
+            color: var(--primary);
+        }
+
+        .wizard-progress {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .progress-dot {
+            flex: 1;
+            height: 4px;
+            background: var(--border);
+            transition: background 0.3s ease;
+        }
+
+        .progress-dot.active {
+            background: var(--accent);
+        }
+
+        .wizard-title {
+            font-size: 2rem;
+            color: var(--primary);
+        }
+
+        .wizard-subtitle {
+            color: var(--text-light);
+            margin-top: 0.5rem;
+        }
+
+        .wizard-body {
+            padding: 2.5rem;
+        }
+
+        .wizard-step {
+            display: none;
+        }
+
+        .wizard-step.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .step-question {
+            font-size: 1.5rem;
+            font-family: 'Crimson Pro', serif;
+            margin-bottom: 2rem;
+            color: var(--primary);
+        }
+
+        .option-grid {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .option-card {
+            padding: 1.5rem;
+            border: 2px solid var(--border);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .option-card:hover {
+            border-color: var(--accent);
+            background: rgba(212, 165, 116, 0.05);
+        }
+
+        .option-card.selected {
+            border-color: var(--accent);
+            background: rgba(212, 165, 116, 0.1);
+            position: relative;
+        }
+
+        .option-card.selected::after {
+            content: '✓';
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            width: 2rem;
+            height: 2rem;
+            background: var(--accent);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .option-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .option-desc {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .wizard-footer {
+            padding: 2rem 2.5rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        /* Summary Section */
+        .summary-grid {
+            display: grid;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 1rem;
+            background: rgba(212, 165, 116, 0.05);
+            border-left: 3px solid var(--accent);
+        }
+
+        .summary-label {
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .summary-value {
+            color: var(--text-light);
+        }
+
+        .fee-display {
+            background: var(--primary);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            margin: 2rem 0;
+        }
+
+        .fee-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-bottom: 0.5rem;
+        }
+
+        .fee-amount {
+            font-family: 'Crimson Pro', serif;
+            font-size: 3rem;
+            font-weight: 700;
+        }
+
+        .fee-note {
+            font-size: 0.85rem;
+            opacity: 0.7;
+            margin-top: 0.5rem;
+        }
+
+        /* Payment Section */
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .payment-method {
+            padding: 1rem;
+            border: 2px solid var(--border);
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .payment-method:hover {
+            border-color: var(--accent);
+        }
+
+        .payment-method.selected {
+            border-color: var(--accent);
+            background: rgba(212, 165, 116, 0.1);
+        }
+
+        .payment-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Success Page */
+        .success-page {
+            display: none;
+            text-align: center;
+            padding: 4rem 2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .success-page.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .success-icon {
+            width: 100px;
+            height: 100px;
+            background: var(--success);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            margin: 0 auto 2rem;
+            animation: scaleIn 0.5s ease;
+        }
+
+        .success-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .success-text {
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .reference-box {
+            background: rgba(212, 165, 116, 0.1);
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-left: 4px solid var(--accent);
+        }
+
+        /* Admin Dashboard */
+        .admin-section {
+            display: none;
+            padding: 6rem 2rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .admin-section.active {
+            display: block;
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .admin-filters {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.5rem 1rem;
+            background: white;
+            border: 2px solid var(--border);
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn.active {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+
+        .leads-table {
+            width: 100%;
+            background: white;
+            border-collapse: collapse;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .leads-table th {
+            background: var(--primary);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .leads-table td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .leads-table tr:hover {
+            background: rgba(212, 165, 116, 0.05);
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .status-lead {
+            background: #e3e3e3;
+            color: #666;
+        }
+
+        .status-paid {
+            background: #d4f4dd;
+            color: var(--success);
+        }
+
+        .status-converted {
+            background: #fff4e6;
+            color: var(--accent);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                transform: scale(0);
+            }
+            to {
+                transform: scale(1);
+            }
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .nav-links a:not(.btn) {
+                display: none;
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .section-header h2 {
+                font-size: 2rem;
+            }
+
+            .process-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .payment-methods {
+                grid-template-columns: 1fr;
+            }
+
+            .wizard-footer {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .leads-table {
+                font-size: 0.85rem;
+            }
+
+            .leads-table th,
+            .leads-table td {
+                padding: 0.75rem 0.5rem;
+            }
+        }
+
+        /* Loading State */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#home" class="logo">Design & Build</a>
+            <div class="nav-links">
+                <a href="#process">Process</a>
+                <a href="#projects">Projects</a>
+                <a href="#" onclick="showAdminPanel(event)">Admin</a>
+                <a href="#" onclick="openWizard()" class="btn">Start Your Project</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>Spaces That Inspire Business Growth</h1>
+                <p>We transform commercial interiors through expert design-build services. From concept to completion, we deliver workspaces that reflect your vision and drive productivity.</p>
+                <div class="hero-cta">
+                    <button class="btn" onclick="openWizard()">Begin Your Project</button>
+                    <button class="btn btn-outline" onclick="document.getElementById('process').scrollIntoView({behavior: 'smooth'})">Our Process</button>
+                </div>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-card">
+                    <div class="stat-number">200+</div>
+                    <div class="stat-label">Projects Completed</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">98%</div>
+                    <div class="stat-label">Client Satisfaction</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">15+</div>
+                    <div class="stat-label">Years Experience</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">4.9★</div>
+                    <div class="stat-label">Average Rating</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="section" id="process">
+        <div class="section-header">
+            <h2>Our Design-Build Process</h2>
+            <p>A streamlined approach that takes you from concept to completion with clarity and confidence</p>
+        </div>
+        <div class="process-grid">
+            <div class="process-card">
+                <div class="process-number">1</div>
+                <h3>Discovery & Planning</h3>
+                <p>We begin by understanding your business needs, space requirements, and aesthetic vision to create a comprehensive project roadmap.</p>
+            </div>
+            <div class="process-card">
+                <div class="process-number">2</div>
+                <h3>Design Development</h3>
+                <p>Our design team crafts detailed plans, 3D renderings, and material selections tailored to your brand and functional requirements.</p>
+            </div>
+            <div class="process-card">
+                <div class="process-number">3</div>
+                <h3>Build & Execution</h3>
+                <p>Expert craftsmen bring your design to life with precision, managing every detail from permits to final finishes.</p>
+            </div>
+            <div class="process-card">
+                <div class="process-number">4</div>
+                <h3>Handover & Support</h3>
+                <p>We ensure a seamless transition to your new space with comprehensive walkthroughs and ongoing support.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="section" id="projects" style="background: white;">
+        <div class="section-header">
+            <h2>Recent Projects</h2>
+            <p>Explore our portfolio of transformative commercial interiors</p>
+        </div>
+        <div class="process-grid">
+            <div class="process-card" style="border-top-color: var(--primary);">
+                <h3>Tech Startup HQ</h3>
+                <p>5,000 sq ft modern office with collaborative zones, private pods, and a café-style break area. Completed in 8 weeks.</p>
+            </div>
+            <div class="process-card" style="border-top-color: var(--primary);">
+                <h3>Corporate Office Renovation</h3>
+                <p>12,000 sq ft transformation of traditional office into open, light-filled workspace with executive suites and meeting rooms.</p>
+            </div>
+            <div class="process-card" style="border-top-color: var(--primary);">
+                <h3>Co-Working Space</h3>
+                <p>8,500 sq ft flexible workspace design featuring hot desks, private offices, and community areas built from bare shell.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wizard Modal -->
+    <div class="modal-overlay" id="wizardModal">
+        <div class="wizard-modal">
+            <div class="wizard-header">
+                <button class="wizard-close" onclick="closeWizard()">&times;</button>
+                <div class="wizard-progress">
+                    <div class="progress-dot" id="progress1"></div>
+                    <div class="progress-dot" id="progress2"></div>
+                    <div class="progress-dot" id="progress3"></div>
+                    <div class="progress-dot" id="progress4"></div>
+                </div>
+                <h2 class="wizard-title">Start Your Project</h2>
+                <p class="wizard-subtitle">Answer a few questions to get your custom quote</p>
+            </div>
+
+            <div class="wizard-body">
+                <!-- Step 1: Office Area -->
+                <div class="wizard-step active" id="step1">
+                    <h3 class="step-question">What is the size of your office space?</h3>
+                    <div class="option-grid">
+                        <div class="option-card" onclick="selectOption(1, 'area', 'under1000', 'Under 1,000 sq ft')">
+                            <div class="option-title">Under 1,000 sq ft</div>
+                            <div class="option-desc">Ideal for small teams and startups</div>
+                        </div>
+                        <div class="option-card" onclick="selectOption(1, 'area', '1000-3000', '1,000 - 3,000 sq ft')">
+                            <div class="option-title">1,000 - 3,000 sq ft</div>
+                            <div class="option-desc">Perfect for growing businesses</div>
+                        </div>
+                        <div class="option-card" onclick="selectOption(1, 'area', '3000-10000', '3,000 - 10,000 sq ft')">
+                            <div class="option-title">3,000 - 10,000 sq ft</div>
+                            <div class="option-desc">Suitable for established companies</div>
+                        </div>
+                        <div class="option-card" onclick="selectOption(1, 'area', 'over10000', 'Over 10,000 sq ft')">
+                            <div class="option-title">Over 10,000 sq ft</div>
+                            <div class="option-desc">Large-scale commercial projects</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2: Business Type -->
+                <div class="wizard-step" id="step2">
+                    <h3 class="step-question">What type of business are you?</h3>
+                    <div class="option-grid">
+                        <div class="option-card" onclick="selectOption(2, 'business', 'startup', 'Startup / IT')">
+                            <div class="option-title">Startup / IT</div>
+                            <div class="option-desc">Modern, collaborative workspace design</div>
+                        </div>
+                        <div class="option-card" onclick="selectOption(2, 'business', 'corporate', 'Corporate')">
+                            <div class="option-title">Corporate</div>
+                            <div class="option-desc">Professional, executive office environment</div>
+                        </div>
+                        <div class="option-card" onclick="selectOption(2, 'business', 'sales', 'Sales / Back Office')">
+                            <div class="option-title">Sales / Back Office</div>
+                            <div class="option-desc">Functional workspace with support areas</div>
+                        </div>
+                        <div class="option-card" onclick="selectOption(2, 'business', 'coworking', 'Co-working')">
+                            <div class="option-title">Co-working</div>
+                            <div class="option-desc">Flexible, community-focused spaces</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3: Site Status -->
+                <div class="wizard-step" id="step3">
+                    <h3 class="step-question">What is your current site status?</h3>
+                    <div class="option-grid">
+                        <div class="option-card" onclick="selectOption(3, 'site', 'bare', 'Bare Shell')">
+                            <div class="option-title">Bare Shell</div>
+                            <div class="option-desc">Empty space requiring complete build-out</div>
+                        </div>
+                        <div class="option-card" onclick="selectOption(3, 'site', 'partial', 'Partially Built')">
+                            <div class="option-title">Partially Built</div>
+                            <div class="option-desc">Some infrastructure already in place</div>
+                        </div>
+                        <div class="option-card" onclick="selectOption(3, 'site', 'renovation', 'Renovation')">
+                            <div class="option-title">Renovation</div>
+                            <div class="option-desc">Existing office requiring updates</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 4: Timeline -->
+                <div class="wizard-step" id="step4">
+                    <h3 class="step-question">When do you need to move in?</h3>
+                    <div class="option-grid">
+                        <div class="option-card" onclick="selectOption(4, 'timeline', 'immediate', 'Immediate')">
+                            <div class="option-title">Immediate</div>
+                            <div class="option-desc">ASAP - We need to move in urgently</div>
+                        </div>
+                        <div class="option-card" onclick="selectOption(4, 'timeline', '1-3months', '1-3 Months')">
+                            <div class="option-title">1-3 Months</div>
+                            <div class="option-desc">Within the next quarter</div>
+                        </div>
+                        <div class="option-card" onclick="selectOption(4, 'timeline', 'flexible', 'Flexible')">
+                            <div class="option-title">Flexible</div>
+                            <div class="option-desc">No immediate deadline</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 5: Summary & Payment -->
+                <div class="wizard-step" id="step5">
+                    <h3 class="step-question">Review Your Project Details</h3>
+                    <div class="summary-grid">
+                        <div class="summary-item">
+                            <span class="summary-label">Office Area:</span>
+                            <span class="summary-value" id="summaryArea">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Business Type:</span>
+                            <span class="summary-value" id="summaryBusiness">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Site Status:</span>
+                            <span class="summary-value" id="summarySite">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Timeline:</span>
+                            <span class="summary-value" id="summaryTimeline">-</span>
+                        </div>
+                    </div>
+
+                    <div class="fee-display">
+                        <div class="fee-label">PROJECT INITIATION FEE</div>
+                        <div class="fee-amount" id="feeAmount">₹0</div>
+                        <div class="fee-note">+ GST as applicable</div>
+                    </div>
+
+                    <h4 style="margin: 2rem 0 1rem; font-family: 'Crimson Pro', serif; font-size: 1.3rem;">Select Payment Method</h4>
+                    <div class="payment-methods">
+                        <div class="payment-method" onclick="selectPayment('upi')">
+                            <div class="payment-icon">📱</div>
+                            <div>UPI</div>
+                        </div>
+                        <div class="payment-method" onclick="selectPayment('card')">
+                            <div class="payment-icon">💳</div>
+                            <div>Card</div>
+                        </div>
+                        <div class="payment-method" onclick="selectPayment('netbanking')">
+                            <div class="payment-icon">🏦</div>
+                            <div>Net Banking</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Success Page -->
+                <div class="success-page" id="successPage">
+                    <div class="success-icon">✓</div>
+                    <h2 class="success-title">Payment Successful!</h2>
+                    <p class="success-text">Thank you for initiating your Design & Build project. We're excited to transform your commercial space.</p>
+                    
+                    <div class="reference-box">
+                        <strong>Reference ID:</strong> <span id="referenceId">-</span>
+                    </div>
+
+                    <p class="success-text">
+                        A confirmation email has been sent to your inbox. Our team will contact you within 24 hours to schedule your initial consultation.
+                    </p>
+
+                    <button class="btn" onclick="closeWizard()">Close</button>
+                </div>
+            </div>
+
+            <div class="wizard-footer" id="wizardFooter">
+                <button class="btn btn-outline" onclick="previousStep()" id="prevBtn" style="display: none;">Previous</button>
+                <button class="btn" onclick="nextStep()" id="nextBtn">Continue</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <section class="admin-section" id="adminPanel">
+        <div class="admin-header">
+            <div>
+                <h2 style="font-size: 2.5rem; margin-bottom: 0.5rem;">Admin Dashboard</h2>
+                <p style="color: var(--text-light);">Manage and track project leads</p>
+            </div>
+            <div class="admin-filters">
+                <button class="filter-btn active" onclick="filterLeads('all')">All Leads</button>
+                <button class="filter-btn" onclick="filterLeads('lead')">Unpaid</button>
+                <button class="filter-btn" onclick="filterLeads('paid')">Paid</button>
+                <button class="btn" onclick="exportLeads()">Export CSV</button>
+                <button class="btn btn-outline" onclick="hideAdminPanel()">Close</button>
+            </div>
+        </div>
+
+        <table class="leads-table">
+            <thead>
+                <tr>
+                    <th>Lead ID</th>
+                    <th>Date</th>
+                    <th>Office Area</th>
+                    <th>Business Type</th>
+                    <th>Site Status</th>
+                    <th>Timeline</th>
+                    <th>Fee</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody id="leadsTableBody">
+                <tr>
+                    <td colspan="8" style="text-align: center; padding: 2rem; color: var(--text-light);">No leads yet. Start by opening the project wizard.</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <script>
+        // Application State
+        let currentStep = 1;
+        const totalSteps = 4;
+        let projectData = {
+            leadId: '',
+            area: '',
+            areaLabel: '',
+            business: '',
+            businessLabel: '',
+            site: '',
+            siteLabel: '',
+            timeline: '',
+            timelineLabel: '',
+            fee: 0,
+            paymentMethod: '',
+            status: 'lead',
+            timestamp: ''
+        };
+
+        let leads = JSON.parse(localStorage.getItem('designBuildLeads')) || [];
+
+        // Fee Calculation Logic
+        const feeStructure = {
+            'under1000': { bare: 15000, partial: 12000, renovation: 10000 },
+            '1000-3000': { bare: 30000, partial: 25000, renovation: 20000 },
+            '3000-10000': { bare: 75000, partial: 60000, renovation: 50000 },
+            'over10000': { bare: 150000, partial: 120000, renovation: 100000 }
+        };
+
+        // Navigation Scroll Effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Wizard Functions
+        function openWizard() {
+            document.getElementById('wizardModal').classList.add('active');
+            resetWizard();
+            trackEvent('wizard_opened');
+        }
+
+        function closeWizard() {
+            document.getElementById('wizardModal').classList.remove('active');
+            resetWizard();
+        }
+
+        function resetWizard() {
+            currentStep = 1;
+            projectData = {
+                leadId: generateLeadId(),
+                area: '',
+                areaLabel: '',
+                business: '',
+                businessLabel: '',
+                site: '',
+                siteLabel: '',
+                timeline: '',
+                timelineLabel: '',
+                fee: 0,
+                paymentMethod: '',
+                status: 'lead',
+                timestamp: new Date().toISOString()
+            };
+            
+            showStep(1);
+            document.querySelectorAll('.option-card').forEach(card => card.classList.remove('selected'));
+            document.querySelectorAll('.payment-method').forEach(method => method.classList.remove('selected'));
+            document.getElementById('successPage').classList.remove('active');
+        }
+
+        function generateLeadId() {
+            return 'DB-' + Date.now().toString(36).toUpperCase();
+        }
+
+        function showStep(step) {
+            // Hide all steps
+            document.querySelectorAll('.wizard-step').forEach(s => s.classList.remove('active'));
+            
+            // Show current step
+            document.getElementById('step' + step).classList.add('active');
+            
+            // Update progress
+            for (let i = 1; i <= 4; i++) {
+                const dot = document.getElementById('progress' + i);
+                if (i <= step) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            }
+            
+            // Update buttons
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const footer = document.getElementById('wizardFooter');
+            
+            if (step === 1) {
+                prevBtn.style.display = 'none';
+            } else if (step <= 4) {
+                prevBtn.style.display = 'block';
+            }
+            
+            if (step === 5) {
+                footer.style.display = 'none';
+            } else {
+                footer.style.display = 'flex';
+                nextBtn.textContent = step === 4 ? 'Review & Pay' : 'Continue';
+            }
+        }
+
+        function selectOption(step, field, value, label) {
+            // Remove previous selection
+            document.querySelectorAll(`#step${step} .option-card`).forEach(card => {
+                card.classList.remove('selected');
+            });
+            
+            // Add new selection
+            event.currentTarget.classList.add('selected');
+            
+            // Update project data
+            projectData[field] = value;
+            projectData[field + 'Label'] = label;
+            
+            // Auto-advance after selection
+            setTimeout(() => {
+                if (step < totalSteps) {
+                    nextStep();
+                }
+            }, 300);
+            
+            trackEvent('option_selected', { step, field, value });
+        }
+
+        function nextStep() {
+            // Validation
+            if (currentStep === 1 && !projectData.area) {
+                alert('Please select an office area');
+                return;
+            }
+            if (currentStep === 2 && !projectData.business) {
+                alert('Please select a business type');
+                return;
+            }
+            if (currentStep === 3 && !projectData.site) {
+                alert('Please select a site status');
+                return;
+            }
+            if (currentStep === 4 && !projectData.timeline) {
+                alert('Please select a timeline');
+                return;
+            }
+            
+            if (currentStep < totalSteps) {
+                currentStep++;
+                showStep(currentStep);
+            } else if (currentStep === totalSteps) {
+                // Show summary
+                showSummary();
+            }
+        }
+
+        function previousStep() {
+            if (currentStep > 1) {
+                currentStep--;
+                showStep(currentStep);
+            }
+        }
+
+        function showSummary() {
+            currentStep = 5;
+            
+            // Update summary
+            document.getElementById('summaryArea').textContent = projectData.areaLabel;
+            document.getElementById('summaryBusiness').textContent = projectData.businessLabel;
+            document.getElementById('summarySite').textContent = projectData.siteLabel;
+            document.getElementById('summaryTimeline').textContent = projectData.timelineLabel;
+            
+            // Calculate fee
+            const fee = calculateFee(projectData.area, projectData.site);
+            projectData.fee = fee;
+            document.getElementById('feeAmount').textContent = '₹' + fee.toLocaleString('en-IN');
+            
+            showStep(5);
+            trackEvent('summary_viewed', { fee });
+        }
+
+        function calculateFee(area, site) {
+            const siteKey = site === 'bare' ? 'bare' : site === 'partial' ? 'partial' : 'renovation';
+            return feeStructure[area][siteKey];
+        }
+
+        function selectPayment(method) {
+            document.querySelectorAll('.payment-method').forEach(m => m.classList.remove('selected'));
+            event.currentTarget.classList.add('selected');
+            projectData.paymentMethod = method;
+            
+            // Enable payment button
+            setTimeout(() => {
+                processPayment();
+            }, 300);
+        }
+
+        function processPayment() {
+            if (!projectData.paymentMethod) {
+                alert('Please select a payment method');
+                return;
+            }
+            
+            trackEvent('payment_initiated', { method: projectData.paymentMethod, fee: projectData.fee });
+            
+            // Simulate payment processing
+            const btn = event.currentTarget;
+            const originalText = btn ? btn.textContent : 'Processing';
+            if (btn) {
+                btn.innerHTML = '<span class="loading"></span> Processing...';
+                btn.disabled = true;
+            }
+            
+            setTimeout(() => {
+                // Payment successful
+                projectData.status = 'paid';
+                projectData.timestamp = new Date().toISOString();
+                
+                // Save lead
+                leads.push({...projectData});
+                localStorage.setItem('designBuildLeads', JSON.stringify(leads));
+                
+                // Show success
+                showSuccess();
+                
+                // Update admin dashboard
+                updateAdminDashboard();
+                
+                trackEvent('payment_success', { leadId: projectData.leadId, fee: projectData.fee });
+                
+                if (btn) {
+                    btn.textContent = originalText;
+                    btn.disabled = false;
+                }
+            }, 2000);
+        }
+
+        function showSuccess() {
+            document.getElementById('step5').style.display = 'none';
+            document.getElementById('successPage').classList.add('active');
+            document.getElementById('referenceId').textContent = projectData.leadId;
+        }
+
+        // Admin Functions
+        function showAdminPanel(e) {
+            if (e) e.preventDefault();
+            document.getElementById('adminPanel').classList.add('active');
+            document.getElementById('home').style.display = 'none';
+            document.getElementById('process').style.display = 'none';
+            document.getElementById('projects').style.display = 'none';
+            updateAdminDashboard();
+            window.scrollTo(0, 0);
+        }
+
+        function hideAdminPanel() {
+            document.getElementById('adminPanel').classList.remove('active');
+            document.getElementById('home').style.display = 'block';
+            document.getElementById('process').style.display = 'block';
+            document.getElementById('projects').style.display = 'block';
+        }
+
+        function updateAdminDashboard() {
+            const tbody = document.getElementById('leadsTableBody');
+            
+            if (leads.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="8" style="text-align: center; padding: 2rem; color: var(--text-light);">No leads yet. Start by opening the project wizard.</td></tr>';
+                return;
+            }
+            
+            tbody.innerHTML = leads.map(lead => `
+                <tr data-status="${lead.status}">
+                    <td><strong>${lead.leadId}</strong></td>
+                    <td>${new Date(lead.timestamp).toLocaleDateString()}</td>
+                    <td>${lead.areaLabel}</td>
+                    <td>${lead.businessLabel}</td>
+                    <td>${lead.siteLabel}</td>
+                    <td>${lead.timelineLabel}</td>
+                    <td>₹${lead.fee.toLocaleString('en-IN')}</td>
+                    <td><span class="status-badge status-${lead.status}">${lead.status.toUpperCase()}</span></td>
+                </tr>
+            `).reverse().join('');
+        }
+
+        function filterLeads(status) {
+            // Update button states
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+            
+            // Filter table rows
+            const rows = document.querySelectorAll('#leadsTableBody tr');
+            rows.forEach(row => {
+                if (status === 'all' || row.dataset.status === status) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        }
+
+        function exportLeads() {
+            if (leads.length === 0) {
+                alert('No leads to export');
+                return;
+            }
+            
+            const csv = [
+                ['Lead ID', 'Date', 'Office Area', 'Business Type', 'Site Status', 'Timeline', 'Fee', 'Payment Method', 'Status'],
+                ...leads.map(lead => [
+                    lead.leadId,
+                    new Date(lead.timestamp).toLocaleString(),
+                    lead.areaLabel,
+                    lead.businessLabel,
+                    lead.siteLabel,
+                    lead.timelineLabel,
+                    lead.fee,
+                    lead.paymentMethod,
+                    lead.status
+                ])
+            ].map(row => row.join(',')).join('\n');
+            
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'design-build-leads-' + new Date().toISOString().split('T')[0] + '.csv';
+            a.click();
+            
+            trackEvent('leads_exported', { count: leads.length });
+        }
+
+        // Analytics Tracking
+        function trackEvent(eventName, data = {}) {
+            console.log('Event:', eventName, data);
+            // In production, integrate with Google Analytics or similar
+            // gtag('event', eventName, data);
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            updateAdminDashboard();
+        });
+    </script>
+</body>
+</html>
+<!-- Live Chat Widget - Add before closing </body> tag -->
+<script src="/socket.io/socket.io.js"></script>
+<script>
+// Update the frontend to use real API instead of localStorage
+const API_URL = window.location.origin;
+let socket = null;
+
+// Initialize Socket.io for live chat
+function initChat() {
+    socket = io(API_URL);
+    
+    socket.on('connect', () => {
+        console.log('✅ Connected to chat');
+        if (projectData.leadId) {
+            socket.emit('client_join', {
+                leadId: projectData.leadId,
+                contactName: projectData.contact_name || 'Guest'
+            });
+        }
+    });
+    
+    socket.on('receive_message', (data) => {
+        console.log('📩 Message received:', data);
+        // Add message to chat UI
+    });
+}
+
+// Call initChat when lead is created
+document.addEventListener('DOMContentLoaded', () => {
+    // Existing code...
+    initChat();
+});
+</script>
